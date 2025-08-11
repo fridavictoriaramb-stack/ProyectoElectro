@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Admin One Tailwind CSS Admin Dashboard</title>
+
+  <!-- Tailwind is included -->
+  <link rel="stylesheet" href="/css/cssAdmin/main.css?v=1628755089081">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#00b4b6" />
+
+  <style>
+    #footer{
+      display:none;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+
+
+  <meta name="description" content="Admin One - free Tailwind dashboard">
+
+  <meta property="og:url" content="https://justboil.github.io/admin-one-tailwind/">
+  <meta property="og:site_name" content="JustBoil.me">
+  <meta property="og:title" content="Admin One HTML">
+  <meta property="og:description" content="Admin One - free Tailwind dashboard">
+  <meta property="og:image" content="https://justboil.me/images/one-tailwind/repository-preview-hi-res.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="960">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Admin One HTML">
+  <meta property="twitter:description" content="Admin One - free Tailwind dashboard">
+  <meta property="twitter:image:src" content="https://justboil.me/images/one-tailwind/repository-preview-hi-res.png">
+  <meta property="twitter:image:width" content="1920">
+  <meta property="twitter:image:height" content="960">
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-130795909-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'UA-130795909-1');
+  </script>
+
+</head>
+
+<body>
+
+  <div id="app">
+
+    <nav id="navbar-main" class="navbar is-fixed-top">
+      <div class="navbar-brand">
+        <a class="navbar-item mobile-aside-button">
+          <span class="icon"><i class="mdi mdi-forwardburger mdi-24px"></i></span>
+        </a>
+        <div class="navbar-item" style="display:none;">
+          <div class="control"><input placeholder="Search everywhere..." class="input"></div>
+        </div>
+      </div>
+      <div class="navbar-brand is-right">
+        <a class="navbar-item --jb-navbar-menu-toggle" data-target="navbar-menu">
+          <span class="icon"><i class="mdi mdi-dots-vertical mdi-24px"></i></span>
+        </a>
+      </div>
+      <div class="navbar-menu" id="navbar-menu">
+        <div class="navbar-end">
+          <div class="navbar-item dropdown has-divider has-user-avatar">
+            <a class="navbar-link">
+              <div class="user-avatar">
+                <img src="https://avatars.dicebear.com/v2/initials/john-doe.svg" alt="John Doe" class="rounded-full">
+              </div>
+              <div class="is-user-name">
+                <% if (usuario) { %>
+                  <span>
+                    <%= usuario.nombre %>
+                  </span>
+                  <% } %>
+              </div>
+              <span class="icon"><i class="mdi mdi-chevron-down"></i></span>
+            </a>
+            <div class="navbar-dropdown">
+              <a href="/admin/productos" class="navbar-item">
+                <span class="icon"><i class="mdi mdi-account"></i></span>
+                <span>My Profile</span>
+              </a>
+              <a class="navbar-item">
+                <span class="icon"><i class="mdi mdi-settings"></i></span>
+                <span>Settings</span>
+              </a>
+              <a class="navbar-item">
+                <span class="icon"><i class="mdi mdi-email"></i></span>
+                <span>Messages</span>
+              </a>
+              <hr class="navbar-divider">
+              <a class="navbar-item" href="/logout">
+                <span class="icon"><i class="mdi mdi-logout"></i></span>
+                <span>Log Out</span>
+              </a>
+            </div>
+          </div>
+          <a title="Log out" class="navbar-item desktop-icon-only" href="/logout">
+            <span class="icon"><i class="mdi mdi-logout"></i></span>
+            <span>Log out</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <aside class="aside is-placed-left is-expanded">
+      <div class="aside-tools">
+        <div>
+          Admin <b class="font-black">One</b>
+        </div>
+      </div>
+      <div class="menu is-menu-main">
+        <p class="menu-label">General</p>
+        <ul class="menu-list">
+          <li class="active">
+            <a href="/admin">
+              <span class="icon"><i class="mdi mdi-desktop-mac"></i></span>
+              <span class="menu-item-label">Inicio</span>
+            </a>
+          </li>
+        </ul>
+        <p class="menu-label"> -- </p>
+        <ul class="menu-list">
+          <li class="--set-active-tables-html">
+            <a href="/admin/productos">
+              <span class="icon"><i class="mdi mdi-table"></i></span>
+              <span class="menu-item-label">Productos</span>
+            </a>
+          </li>
+          <!-- <li class="--set-active-forms-html">
+            <a href="forms.html">
+              <span class="icon"><i class="mdi mdi-square-edit-outline"></i></span>
+              <span class="menu-item-label">Usuarios</span>
+            </a>
+          </li>
+          <li class="--set-active-profile-html">
+            <a href="profile.html">
+              <span class="icon"><i class="mdi mdi-account-circle"></i></span>
+              <span class="menu-item-label">Clientes</span>
+            </a>
+          </li>
+          <li>
+            <a href="login.html">
+              <span class="icon"><i class="mdi mdi-lock"></i></span>
+              <span class="menu-item-label">Login</span>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown">
+              <span class="icon"><i class="mdi mdi-view-list"></i></span>
+              <span class="menu-item-label">Submenus</span>
+              <span class="icon"><i class="mdi mdi-plus"></i></span>
+            </a>
+            <ul>
+              <li>
+                <a href="#void">
+                  <span>Sub-item One</span>
+                </a>
+              </li>
+              <li>
+                <a href="#void">
+                  <span>Sub-item Two</span>
+                </a>
+              </li>
+            </ul>
+          </li> -->
+        </ul>
+        <p class="menu-label">About</p>
+      </div>
+    </aside>
+
+    <section class="is-title-bar">
+      <div class="flex flex-col md:flex-row items-center justify-between space-y-6 md:space-y-0">
+        <ul>
+          <li>Admin</li>
+          <li>Productos</li>
+        </ul>
+      </div>
+    </section>
+
+  <section class="is-hero-bar">
+    <div class="flex flex-col md:flex-row items-center justify-between space-y-6 md:space-y-0">
+      <h1 class="title">
+        Productos
+      </h1>
+    </div>
+  </section>
+  
+  <section class="section main-section" id="dvAgregarProducto" style="display:none;">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 mb-6">
+      <div class="card">
+        <h2 id="h2" style="cursor:pointer; text-decoration: underline;">Cerrar</h2>
+        <header class="card-header">
+          <br><br>
+          <p class="card-header-title">
+            <span class="icon"><i class="mdi mdi-account-circle"></i></span>
+            Agregar Producto
+          </p>
+        </header>
+        <div class="card-content">
+          <form>
+            <div class="field">
+              <input type="hidden" name="lastID" id="lastID" value="0">
+              <label class="label">Nombre</label>
+              <div class="control">
+                <input type="text" autocomplete="on" name="nombre" id="nombre" value="" class="input" required>
+              </div>
+              <p class="help">Requerido</p>
+            </div>
+            <div class="field">
+              <label class="label">Descripción</label>
+              <div class="control">
+                <textarea class="textarea" id="descripcion" placeholder="Descripción"></textarea>
+              </div>
+            </div><div class="field">
+              <label class="label">Precio</label>
+              <div class="control">
+                <input type="number" autocomplete="on" name="precio" id="precio" value="" class="input" required>
+              </div>
+              <p class="help">Stock</p>
+            </div><div class="field">
+              <label class="label">Stock</label>
+              <div class="control">
+                <input type="number" autocomplete="on" name="stock" id="stock" value="0" class="input" required>
+              </div>
+              <p class="help">Requerido</p>
+            </div>
+            <div class="field">
+              <label class="label">Categoría</label>
+              <div class="control">
+                <div class="select" >
+                  <select id="categoria">
+                    <option value="0">.::Selecciona::.</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <hr>
+            <div class="field">
+              <div class="control">
+                <button type="button" id="btnGuardar" class="button green">
+                  Guardar
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="card">
+        <header class="card-header">
+          <p class="card-header-title">
+            <span class="icon"><i class="mdi mdi-account"></i></span>
+            Imagen
+          </p>
+        </header>
+        <div class="card-content">
+          <div class="image w-48 h-48 mx-auto">
+            <img id="imgProducto" src="https://avatars.dicebear.com/v2/initials/john-doe.svg" alt="John Doe" class="rounded-full">
+          </div>
+          <hr>
+          <div class="field">
+            <label class="label">Subir Imagen</label>
+            <div class="field-body">
+              <div class="field file">
+                <label class="upload control">
+                  <a class="button blue">
+                    Upload
+                  </a>
+                  <input type="file" name="" id="file" accept="image/*" class="file-input" required>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="notification green" id="responseMessage" style="display:none;">
+      <div class="flex flex-col md:flex-row items-center justify-between space-y-3 md:space-y-0">
+        <div>
+          <span class="icon"><i class="mdi mdi-buffer"></i></span>
+          <b>Producto guardado correctamente</b> 
+        </div>
+        <button type="button" class="button small textual --jb-notification-dismiss">Dismiss</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section main-section">
+    <div class="card has-table">
+      <header class="card-header">
+        <a href="#" class="card-header-icon">
+          <span class="icon"><i class="mdi mdi-reload"></i></span>
+        </a>
+      </header>
+
+
+      <div class="card-content">
+        <table id="gridProductos">
+          <thead>
+          <tr>
+            <th class="image-cell"></th>
+            <th >#</th>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Precio</th>
+            <th>Alta</th>
+            <th>Estatus</th>
+          </tr>
+          </thead>
+        </table>
+      </div>
+    </div>
+
+
+
+<div id="sample-modal" class="modal">
+  <div class="modal-background --jb-modal-close"></div>
+  <div class="modal-card">
+    <header class="modal-card-head">
+      <p class="modal-card-title">Sample modal</p>
+    </header>
+    <section class="modal-card-body">
+      <p>Lorem ipsum dolor sit amet <b>adipiscing elit</b></p>
+      <p>This is sample modal</p>
+    </section>
+    <footer class="modal-card-foot">
+      <button class="button --jb-modal-close">Cancel</button>
+      <button class="button red --jb-modal-close">Confirm</button>
+    </footer>
+  </div>
+</div>
+
+<div id="sample-modal-2" class="modal">
+  <div class="modal-background --jb-modal-close"></div>
+  <div class="modal-card">
+    <header class="modal-card-head">
+      <p class="modal-card-title">Sample modal</p>
+    </header>
+    <section class="modal-card-body">
+      <p>Lorem ipsum dolor sit amet <b>adipiscing elit</b></p>
+      <p>This is sample modal</p>
+    </section>
+    <footer class="modal-card-foot">
+      <button class="button --jb-modal-close">Cancel</button>
+      <button class="button blue --jb-modal-close">Confirm</button>
+    </footer>
+  </div>
+</div>
+
+</div>
+
+<!-- Scripts below are for demo only -->
+<script type="text/javascript" src="/js/jsAdmin/main.min.js?v=1628755089081"></script>
+
+<!-- JQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- JavaScript de DataTables -->
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+<script>
+  // Inicializa DataTables
+  var ID = 0;
+    var $jq = jQuery.noConflict();
+      $jq(document).ready(function () {
+
+        cargarCategorias2();
+        $jq("#h2").click(function(){
+          $jq('#dvAgregarProducto').hide(); // Oculta el formulario de agregar producto
+        });
+
+
+        $jq("#btnGuardar").click(function(){
+
+          getLastID();
+
+          setTimeout(() => {
+            
+            //alert($jq('#lastID').val());
+            // Crear un objeto FormData para enviar el archivo
+            var formData = new FormData();
+            formData.append('file', $jq('#file')[0].files[0]);
+            // Agregar otros datos al FormData si es necesario
+            formData.append('nombre', $jq('#nombre').val());
+            formData.append('stock', $jq('#stock').val());
+            formData.append('descripcion', $jq('#descripcion').val());
+            formData.append('precio', $jq('#precio').val());
+            formData.append('categoria', $jq('#categoria').val());
+            formData.append('lastID', $jq('#lastID').val());
+            // Hacer la llamada AJAX
+            $.ajax({
+              url: '/productos/guardar', // URL del endpoint en el servidor
+              type: 'POST',   // Método HTTP
+              data: formData, // Los datos del formulario
+              contentType: false, // Evita que jQuery establezca un Content-Type, ya que FormData se encarga de esto
+              processData: false, // Evita que jQuery convierta los datos en una cadena de consulta
+              success: function (response) {
+                
+                if(response.error == 0){
+                  // Maneja la respuesta del servidor
+                  $jq('#responseMessage').show();
+                  setTimeout(() => {
+                    location.reload(); // Recarga la página
+                  }, 2000); // 2000 ms = 2 segundos
+                }
+                else{
+                  $jq('#responseMessage').html(`<p style="color: red;">Error: ${response.message}</p>`);
+                }
+
+              },
+              error: function (xhr, status, error) {
+                // Maneja errores
+                $jq('#responseMessage').html(`<p style="color: red;">Error: ${xhr.responseText || error}</p>`);
+              }
+            }); 
+            // Aquí puedes colocar el código que quieres ejecutar después de 1 segundo
+          }, 1000); // 1000 ms = 1 segundo
+
+          
+        });
+
+
+          
+
+
+        $jq('#gridProductos').DataTable({
+          ajax: {
+            url: '/productos/gridProductos', // URL del endpoint
+            type: 'POST', // Método HTTP
+            contentType: 'application/json', // Tipo de contenido
+            data: function (d) {
+              // Aquí puedes enviar datos adicionales si es necesario
+              return JSON.stringify({ estatus: 'activo' }); // Cambia 'activo' por el valor que necesites enviar
+            }
+          },
+          columns: [
+            { data: 'imagen', // Obtendrá datos directamente del servidor
+              orderable: false, // Deshabilitar el ordenamiento en esta columna
+              render: function (data, type, row) {
+              // Personalizar el contenido de la celda con la imagen
+              return '<img width="50px" src="/images/productos/' + data + '" alt="Producto">';
+              } },
+            { data: 'id_producto' },
+            { data: 'nombre' },
+            { data: 'descripcion' },
+            { data: 'precio' },
+            { data: 'fecha_creacion' },
+            {
+              data: null, // No obtendrá datos directamente del servidor
+              orderable: false, // Deshabilitar el ordenamiento en esta columna
+              render: function (data, type, row) {
+                // Personalizar el contenido de la celda con un ícono
+                return '<span class="edit-icon" style="cursor: pointer;"><i class="mdi mdi-pencil"></i></span>';
+              }
+            }
+          ],
+          buttons: [
+            {
+              text: '<i class="fa fa-copy"></i> Agregar Producto',
+              titleAttr: 'Agregar Producto',              
+              action: function (e, dt, node, config) {
+                $jq('#dvAgregarProducto').show(); // Muestra el formulario de agregar producto
+              }
+            }
+          ],
+          language: {
+            url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json' // Traducción al español
+          },
+          dom: 'Bfrtip', // Información (i) y paginación (p)
+          responsive: true // Hace la tabla responsiva
+        });
+
+        
+        // Evento para capturar clics en el ícono de edición
+        $jq('#gridProductos').on('click', '.edit-icon', function () {
+          // Obtener la fila asociada al ícono clickeado
+          let table = $jq('#gridProductos').DataTable();
+          let rowData = table.row($jq(this).closest('tr')).data();
+          obtenDatosProducto(rowData.id_producto); // Llama a la función para obtener datos del producto
+
+          // Mostrar el valor de la segunda columna (id_producto) en un alert
+          alert('Valor de la segunda columna: ' + rowData.id_producto);
+        });
+
+      });
+
+      function obtenDatosProducto(id_producto){
+        $.ajax({
+          url: '/productos/obtenDatosProducto', // URL del endpoint
+          type: 'POST', // Método HTTP
+          contentType: 'application/json', // Tipo de contenido
+          data: JSON.stringify({ id_producto: id_producto }), // Datos a enviar al servidor
+          success: function (response) {
+            // Maneja la respuesta del servidor
+            console.log(response);
+            $jq('#nombre').val(response.data[0].nombre);
+            $jq('#descripcion').val(response.data[0].descripcion);
+            $jq('#precio').val(response.data[0].precio);
+            $jq('#stock').val(response.data[0].stock);
+            $jq('#categoria').val(response.data[0].id_categoria);
+            $jq('#imgProducto').val(response.data[0].imagen);
+          },
+          error: function (xhr, status, error) {
+            // Maneja errores
+            console.error('Error al cargar categorías:', error);
+          }
+        });
+      }
+
+      function cargarCategorias2(){
+        $jq('#categoria').html(new Option(".::Selecciona::.", 0));
+        $.ajax({
+          url: '/productos/selectCategorias', // URL del endpoint
+          type: 'POST', // Método HTTP
+          contentType: 'application/json', // Tipo de contenido
+          success: function (response) {
+            // Maneja la respuesta del servidor
+            console.log(response);
+            $jq(response.data).each(function(key, val) {
+              $jq('#categoria').append(new Option(val.nombre, val.id_categoria));
+            });
+          },
+          error: function (xhr, status, error) {
+            // Maneja errores
+            console.error('Error al cargar categorías:', error);
+          }
+        });
+      }
+
+      function getLastID(){
+        $.ajax({
+          url: '/productos/lastID', // URL del endpoint
+          type: 'POST', // Método HTTP
+          contentType: 'application/json', // Tipo de contenido
+          success: function (response) {
+            $jq("#lastID").val(response.data[0].lastID);
+            ID = response.data[0].lastID;
+          },
+          error: function (xhr, status, error) {
+            // Maneja errores
+            console.error('Error al cargar categorías:', error);
+          }
+        });
+        return ID;
+      }
+
+
+</script>
+<noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=658339141622648&ev=PageView&noscript=1" /></noscript>
+
+<!-- Icons below are for demo only. Feel free to use any icon pack. Docs: https://bulma.io/documentation/elements/icon/ -->
+<link rel="stylesheet" href="https://cdn.materialdesignicons.com/4.9.95/css/materialdesignicons.min.css">
+
+</body>
+
+</html>

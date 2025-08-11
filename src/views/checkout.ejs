@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+    <title>Electro - HTML Ecommerce Template</title>
+
+    <!-- Custom stlylesheet -->
+
+
+</head>
+    <div class="section">
+        <!-- container -->
+        <div class="container">
+            <!-- row -->
+            <div class="row" id="dvCheckout">
+    
+                <div class="col-md-7">
+                    <!-- Billing Details -->
+                    <div class="billing-details">
+                        <div class="section-title">
+                            <h3 class="title">Dirección</h3>
+                        </div>
+                        <div id="dvAgregarDireccion">
+                            <p>
+                                <a id="agregarDireccion" >.: Agregar Dirección :.</a>
+                            </p>
+                            <br><br><br>
+                            
+                        </div>
+                        <div id="dvDireccionesGuardadas" class="form-group">
+                            <div id="dvSelectDirecciones">
+                                <label for="direccionesGuardadas">Direcciones guardadas</label>
+                                <select id="slcDireccionesGuardadas" class="input-select">
+                                    <option value="0">Seleccione una dirección</option>
+                                </select>
+                            </div>
+                            <div id="noDirecciones" style="color: red; display: none;">
+                                <p>No tienes direcciones guardadas</p>
+                            </div>
+                        </div>
+                        <div id="dvDatosDireccion" style="display: none;">
+                            <div class="form-group">
+                                <input class="input" type="text" id="nombre" placeholder="First Name" value="<%= usuario.nombre %>" required>
+                            </div>
+                            <div class="form-group">
+                                <input class="input" type="text" id="apellidos" placeholder="Last Name" value="<%= usuario.apellidos %>" required>
+                            </div>
+                            <div class="form-group">
+                                <input class="input" type="email" id="correo" placeholder="Email" value="<%= usuario.correo %>" required>
+                            </div>
+                            <div class="form-group">
+                                <input class="input" type="text" id="zip-code" placeholder="Codigo Postal" required>
+                            </div>
+                            <div class="form-group">
+                                <select id="colonia" class="input-select" style="width: 50%;" required>
+                                    <option value="0">Seleccione una colonia</option>
+                                </select>
+                            </div> 
+                            <div class="form-group">
+                                <input class="input" type="text" id="calle" placeholder="Calle" required>
+                            </div>
+                            <div class="form-group">
+                                <input class="input" type="text" id="numero-exterior" placeholder="Numero Ext" required>
+                            </div>
+                            <div class="form-group">
+                                <input class="input" type="text" id="numero-interior" placeholder="Numero Int" required>
+                            </div>
+                            <div class="form-group">
+                                <input class="input" type="text" id="ciudad" placeholder="Ciudad" required>
+                            </div>
+                            <div class="form-group">
+                                <input class="input" type="text" id="estado" placeholder="Estado" readonly>
+                            </div>
+                            <div class="form-group">
+                                <input class="input" type="tel" id="tel" placeholder="Telefono" required>
+                            </div>
+                            <button class="primary-btn order-submit" id="btnGuardarDireccion">Guardar</button>
+                        </div>
+                        <div class="form-group">
+                        </div>
+                    </div>
+                    <!-- /Billing Details -->
+    
+                    <!-- /Shiping Details -->
+    
+                    <!-- Order notes -->
+                    <div class="order-notes">
+                        <textarea class="input" placeholder="Instrucciones de entrega"></textarea>
+                    </div>
+                    <!-- /Order notes -->
+                </div>
+    
+                <!-- Order Details -->
+                <div class="col-md-5 order-details">
+                    <div class="section-title text-center">
+                        <h3 class="title">Tu orden</h3>
+                    </div>
+                    <div class="order-summary">
+                        <div class="order-col">
+                            <div><strong>PRODUCTO</strong></div>
+                            <div><strong>TOTAL</strong></div>
+                        </div>
+                        <div class="order-products">
+                            <% 
+                                var subTotal = 0;
+                                ultimosProductos.forEach(producto=> { 
+                                subTotal += producto.precio * producto.cantidad;
+                            %>
+                                <div class="order-col">
+                                    <div><%= producto.cantidad %>x <%= producto.nombre %></div>
+                                    <div>$<%= producto.precio.toFixed(2) %></div>
+                                </div>                        
+                            <% });%>
+                        </div>
+                        <div class="order-col">
+                            <div>Costo de Envío</div>
+                            <div><strong>GRATIS</strong></div>
+                        </div>
+                        <div class="order-col">
+                            <div><strong>TOTAL</strong></div>
+                            <div><strong class="order-total">$<%= subTotal.toFixed(2) %></strong></div>
+                        </div>
+                    </div>
+                    <div class="payment-method">
+                        <div class="input-radio">
+                            <input type="radio" name="payment" id="payment-1" checked>
+                            <label for="payment-1">
+                                <span></span>
+                                Direct Bank Transfer
+                            </label>
+                            <div class="caption" id="dvDatosTarjeta">
+                                <p>
+                                    <div class="form-group">
+                                        <input class="input" type="text" id="tarjeta" placeholder="No. de tarjeta" required>
+                                    </div>
+                                </p>
+                                <p>
+                                    <div class="form-group">
+                                        <input class="input" type="text" id="nombre-tarjeta" placeholder="Nombre" required>
+                                    </div>
+                                </p>
+                                <p>
+                                    <div class="form-group">
+                                        <input class="input" type="text" id="fechaExpira" placeholder="MM/AAAA" style="width:40%" required>
+                                        <input class="input" type="text" id="cvv" placeholder="cvv" style="width:40%" required>
+                                    </div>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="input-radio" style="display: none;">
+                            <input type="radio" name="payment" id="payment-2">
+                            <label for="payment-2">
+                                <span></span>
+                                Tarjeta de Crédito o Débito
+                            </label>
+                            <div class="caption">
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua.</p>
+                            </div>
+                        </div>
+                        <div class="input-radio" style="display: none;">
+                            <input type="radio" name="payment" id="payment-3">
+                            <label for="payment-3">
+                                <span></span>
+                                Paypal System
+                            </label>
+                            <div class="caption">
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-checkbox">
+                        <input type="checkbox" id="terms">
+                        <label for="terms">
+                            <span></span>
+                            He leído y acepto los <a href="#">terminos y condiciones</a>
+                        </label>
+                    </div>
+                    <button class="primary-btn order-submit" id="btnComprar">Comprar</button>
+                </div>
+                <!-- /Order Details -->
+            </div>
+            <div class="row" id="msjSuccess" style="display:none">
+                <div class="col-md-12 text-success" style="text-align: center; padding-top: 50px; padding-bottom: 50px; margin-top: 50px; margin-bottom: 50px;">
+                    <i class="fa fa-check-circle" style="font-size: 100px;"></i>
+                    <h3>Tu compra se ha realizado con éxito</h3>
+                    <p>Gracias por tu compra, en breve se reflejarán los detalle en <a href="pedidos">tus pedidos.</a></p>
+                </div>
+            </div>
+            <!-- /row -->
+        </div>
+        <!-- /container -->
+    </div>
+
+
+
+    <br><br><br><br>
+<!-- </main> -->
+
+<script>
+    $(document).ready(function () {
+
+
+        alert();
+    });
+</script>

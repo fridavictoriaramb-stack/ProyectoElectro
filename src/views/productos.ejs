@@ -1,0 +1,20 @@
+<h1>Productos</h1>
+<% productos.forEach(producto=> { %>
+    <div class="productos-container">
+        <% productos.forEach(producto=> { %>
+            <div class="producto">
+                <img src="<%= producto.imagen_url || '/img/placeholder.jpg' %>" alt="<%= producto.nombre %>">
+                <h3>
+                    <%= producto.nombre %>
+                </h3>
+                <p>
+                    <%= producto.descripcion || 'Sin descripción' %>
+                </p>
+                <p class="precio">
+                    $<%= producto.precio ? parseFloat(producto.precio).toFixed(2) : '0.00' %>
+                </p>
+                <a href="#">Ver detalles</a>
+            </div>
+            <% }); %>
+    </div>
+    <% }); %>

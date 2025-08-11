@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        <%= title %>
+    </title>
+    <% if (!isLogin && !isAdmin) { %>
+        <!-- Custom stlylesheet -->
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,700" rel="stylesheet">
+        <!-- Bootstrap -->
+        <link type="text/css" rel="stylesheet" href="/css/bootstrap.min.css" />
+        <!-- Slick -->
+        <link type="text/css" rel="stylesheet" href="/css/slick.css" />
+        <link type="text/css" rel="stylesheet" href="/css/slick-theme.css" />
+        <!-- nouislider -->
+        <link type="text/css" rel="stylesheet" href="/css/nouislider.min.css" />
+        <!-- Font Awesome Icon -->
+        <link rel="stylesheet" href="/css/font-awesome.min.css">
+
+        <link type="text/css" rel="stylesheet" href="/css/style.css" />
+    <% } else if(isLogin){ %>
+        <link rel="stylesheet" href="/css/login.css">
+    <% } else { %>
+        <link rel="stylesheet" href="/css/main.css">
+
+    <% }  %>
+
+    <style>
+         .error {
+            border: 1px solid red;
+        }
+        .error-message {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('../partials/header') %> <!-- Partial opcional -->
+
+        <main class="container">
+            <%- body %> <!-- ¡Aquí se inyecta el contenido de tus vistas! -->
+        </main>
+
+        <%- include('../partials/footer') %> <!-- Partial opcional -->
+
+
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/slick.min.js"></script>
+    <script src="/js/nouislider.min.js"></script>
+    <script src="/js/jquery.zoom.min.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+        $(document).ready(function () {
+            
+            cargarCategorias();
+
+            $("#btnAddCart, #iAddCart").click(function(){
+                let id_producto = $(this).attr("id-producto");
+                let cantidad_producto = $("#cantidad_producto").val();
+                let data = {
+                    idProducto: parseInt(id_producto),
+                    cantidad: parseInt(cantidad_producto)
+                };
+                $.ajax({
+                    url: '/carrito/addCart', // URL del endpoint
+                    type: 'POST', // Método HTTP
+                    contentType: 'application/json', // Tipo de contenido
+                    data: JSON.stringify(data), // Datos a enviar al servidor
+                    success: function (response) {
+                        // Maneja la respuesta del servidor
+                        //console.log(response);
+                        cargarCarrito();
+                        
+                    },
+                    error: function (xhr, status, error) {
+                        // Maneja errores
+                        console.error('Error al agregar al carrito:', error);
+                        alert('Error al agregar al carrito');
+                    }
+                });
+            });
+            cargarCarrito();
+        });
+        
+        function cargarCategorias() {
+            $('#slcCategorias').html(new Option(".::Selecciona::.", 0));
+            $.ajax({
+                url: '/productos/selectCategorias', // URL del endpoint
+                type: 'POST', // Método HTTP
+                contentType: 'application/json', // Tipo de contenido
+                success: function (response) {
+                    // Maneja la respuesta del servidor
+                    console.log(response);
+                    $(response.data).each(function (key, val) {
+                        $('#slcCategorias').append(new Option(val.nombre, val.id_categoria));
+                    });
+                },
+                error: function (xhr, status, error) {
+                    // Maneja errores
+                    console.error('Error al cargar categorías:', error);
+                }
+            });
+        }
+
+        function eliminarProductoCarrito(id_carrito) {
+            let data = {
+                idCarrito: parseInt(id_carrito)
+            };
+            $.ajax({
+                url: '/carrito/deleteCart', // URL del endpoint
+                type: 'POST', // Método HTTP
+                contentType: 'application/json', // Tipo de contenido
+                data: JSON.stringify(data), // Datos a enviar al servidor
+                success: function (response) {
+                    // Maneja la respuesta del servidor
+                    cargarCarrito();
+                    
+                },
+                error: function (xhr, status, error) {
+                    // Maneja errores
+                    console.error('Error al eliminar del carrito:', error);
+                    alert('Error al eliminar del carrito');
+                }
+            });
+        }
+
+        function cargarCarrito() {
+            $(".cart-list").html("");
+            $.ajax({
+                url: '/carrito/getCart', // URL del endpoint
+                type: 'POST', // Método HTTP
+                contentType: 'application/json', // Tipo de contenido
+                success: function (response) {
+                    // Maneja la respuesta del servidor
+                    console.log(response);
+                    var total = 0;
+                    var cantidad = 0;
+                    var precioProducto = 0;
+
+                    if(response.data.length == 0) {
+                        $(".cart-list").append(`
+                            <div class="product-widget">
+                                <div class="product-body" style="padding-left: 5px;">
+                                    <h3 class="product-name" style="margin: 0 0 10px;"><a href="#">No hay productos en el carrito</a></h3>
+                                </div>
+                            </div>
+                        `);
+                        return;
+
+                    }
+                    $(response.data).each(function (key, val) {
+                        precioProducto = parseFloat(val.total) / val.cantidad;
+                        $(".cart-list").append(`
+                            <div class="product-widget">
+                                <div class="product-img">
+                                    <img src="/images/productos/${val.imagen}" alt="">
+                                </div>
+                                <div class="product-body">
+                                    <h3 class="product-name"><a href="#">${val.nombre}</a></h3>
+                                    <h4 class="product-price">$${precioProducto.toFixed(2)}</h4>
+                                    <h45 class="product-amount">Cantidad: ${val.cantidad}</h5>
+                                </div>
+                                <button class="delete" onclick='eliminarProductoCarrito(${val.id_carrito})'><i class="fa fa-close"></i></button>
+                            </div>
+                        `);
+                        cantidad += val.cantidad;
+                        total += parseFloat(val.total);
+                    });
+                    $("#spanCantidadNotificacion").html(cantidad);
+                    $("#spanCantidadCarrito").html(cantidad);
+                    $("#spanSubtotalCarrito").html(total.toFixed(2));
+                    
+                },
+                error: function (xhr, status, error) {
+                    // Maneja errores
+                    console.error('Error al cargar categorías:', error);
+                }
+            });
+        }
+    </script>
+    <% if (isLogin) { %>
+        <script src="/js/login.js"></script>
+        <script>
+            $(document).ready(function () {                
+
+                
+                $('#btnIniciarSesion').on('click', function (e) {
+                    e.preventDefault(); // Evita que el formulario se envíe de la manera tradicional
+
+                    // Obtén los datos del formulario
+                    const formData = {
+                        correo: $('#email').val(),
+                        password: $('#password').val()
+                    };
+
+                    console.log(formData);
+
+                    // Enviar los datos al servidor usando AJAX
+                    $.ajax({
+                        url: '/usuarios/consulta', // Asegúrate de que esta ruta sea correcta
+                        type: 'POST', // Tipo de solicitud
+                        data: JSON.stringify(formData), // Convertir datos a JSON
+                        contentType: 'application/json', // Especificar el tipo de contenido
+                        success: function (response) {
+                            if(!response.success){
+                                $('#msj').html(response.message);
+                                return;
+                            }else{
+                               
+                                if (response.rol === 'administrador') {
+                                    window.location.href = '/admin'; // Redirigir a la página de administración
+                                } else if (response.rol === 'cliente') {
+                                    window.location.href = '/'; // Redirigir a la página de usuario
+                                } else {
+                                    $('#msj').html("Rol no válido");
+                                } 
+                            }
+                            // Mostrar mensaje de éxito
+                            //$('#mensaje').html('<p style="color: green;">' + response.message + '</p>');
+                            // Opcionalmente, redirigir al usuario
+
+                            
+                        },
+                        error: function (xhr) {
+                            console.log(xhr);
+                            // Mostrar mensaje de error
+                            const error = xhr.responseJSON?.error || 'Error desconocido';
+                            $('#msj').html('<p style="color: #fff;">' + error + '</p>');
+                        }
+                    });
+                });
+
+
+                $('#btnCrearCuenta').on('click', function (e) {
+                    e.preventDefault(); // Evita que el formulario se envíe de la manera tradicional
+
+                    // Obtén los datos del formulario
+                    const formData = {
+                        correo: $('#email').val(),
+                        password: $('#password').val(),
+                        nombre: $('#nombre').val(),
+                        apellidos: $('#apellidos').val(),
+                        direccion: $('#direccion').val(),
+                        telefono: $('#telefono').val(),
+                        rol: $('#rol').val()
+                    };
+
+                    // Enviar los datos al servidor usando AJAX
+                    $.ajax({
+                        url: '/usuarios/registro', // Asegúrate de que esta ruta sea correcta
+                        type: 'POST', // Tipo de solicitud
+                        data: JSON.stringify(formData), // Convertir datos a JSON
+                        contentType: 'application/json', // Especificar el tipo de contenido
+                        success: function (response) {
+                            console.log(response);
+                            // Mostrar mensaje de éxito
+                            //$('#mensaje').html('<p style="color: green;">' + response.message + '</p>');
+                            // Opcionalmente, redirigir al usuario
+                            window.location.href = '/';                            
+                        },
+                        error: function (xhr) {
+                            console.log(xhr);
+                            // Mostrar mensaje de error
+                            const error = xhr.responseJSON?.error || 'Error desconocido';
+                            $('#mensaje').html('<p style="color: red;">' + error + '</p>');
+                        }
+                    });
+                });
+            });
+        </script>
+    <% } %>
+    
+    <% if (currentPath==='/checkout' ) { %>
+        <script src="/js/checkout.js"></script>
+    <% } %>
+
+    <% if (currentPath==='/pedidos' ) { %>
+        <script src="/js/pedidos.js"></script>
+        <% } %>
+
+</body>
+
+
+</html>

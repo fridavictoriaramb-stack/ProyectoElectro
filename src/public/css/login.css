@@ -1,0 +1,81 @@
+ * {
+     box-sizing: border-box;
+ }
+
+ body {
+     font-family: Arial, sans-serif;
+     background-color: #121212;
+     /* Fondo oscuro */
+     margin: 0;
+     padding: 0;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     height: 100vh;
+     color: #ffffff;
+     /* Texto blanco */
+ }
+
+ .login-container {
+     background-color: #1e1e1e;
+     /* Contenedor más claro que el fondo */
+     padding: 20px;
+     border-radius: 8px;
+     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+     text-align: center;
+     width: 100%;
+     max-width: 400px;
+ }
+
+ .login-container h1 {
+     margin-bottom: 20px;
+     color: #ffffff;
+     /* Título blanco */
+     font-size: 24px;
+ }
+
+ .login-container input[type="email"],
+.login-container input[type="text"],
+.login-container input[type="password"] {
+     width: calc(100% - 20px);
+     padding: 10px;
+     margin: 10px 0;
+     border: 1px solid #333;
+     border-radius: 4px;
+     background-color: #2a2a2a;
+     /* Fondo de los inputs */
+     color: #ffffff;
+     /* Texto blanco */
+ }
+
+ .login-container input[type="email"]::placeholder,
+ .login-container input[type="password"]::placeholder {
+     color: #999;
+     /* Texto placeholder */
+ }
+
+ .login-container button {
+     width: 100%;
+     padding: 10px;
+     margin: 10px 0;
+     border-radius: 4px;
+     background-color: #ff0000;
+     /* Botón rojo */
+     color: #ffffff;
+     /* Texto blanco */
+     border: none;
+     cursor: pointer;
+     font-size: 16px;
+ }
+
+ .login-container button:hover {
+     background-color: #d40000;
+     /* Rojo más oscuro al pasar el mouse */
+ }
+
+ footer {
+     margin-top: 20px;
+     font-size: 0.8em;
+     color: #777;
+     /* Texto del footer */
+ }
